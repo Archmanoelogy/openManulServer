@@ -20,19 +20,25 @@ function nav_deselectAll(sender, event){
     }
 }
 
+function switch_lang(lang) {
+    let split_path = window.location.pathname.split("/");
+    split_path[1] = lang
+    window.location.replace(split_path.join("/"));
+}
+
 document.addEventListener('click', function(event){
     const options = document.querySelectorAll('header nav li.nav-dropdown details[open]');
-	for(const opt of options){
+    for(const opt of options){
         if (!opt.contains(event.target)) {
             opt.removeAttribute('open');
         }
     }
-	const references = document.querySelectorAll('omr');
-	for(omr of references){
+    const references = document.querySelectorAll('omr');
+    for(omr of references){
         if (omr.contains(event.target)) {
             const ref_id   = omr.innerHTML;
-			const manul_id = omr.closest('a.bm').name;
-			window.location.href = `/reference/manul/${manul_id}/${ref_id}`;
+            const manul_id = omr.closest('a.bm').name;
+            window.location.href = `/reference/manul/${manul_id}/${ref_id}`;
         }
     }
 });

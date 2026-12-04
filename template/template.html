@@ -23,18 +23,18 @@
         <div>
             <nav>
                 <ul>
-                    <li><a href="/list"><i class="fa fa-list"></i>List</a></li>
-                    <li hx-get="/map" hx-target="article" hx-swap="innerHTML"><i class="fa fa-map-marker"></i>Map</li>
-                    <li hx-get="/timeline" hx-target="article" hx-swap="innerHTML"><i class="fa fa-clock-o"></i>Timeline</li>
-                    <li hx-get="/contribute" hx-target="article" hx-swap="innerHTML"><i class="fa fa-pencil"></i>Contribute</li>
+                    <li><a href="[[language]]/list"><i class="fa fa-list"></i>List</a></li>
+                    <li hx-get="[[language]]/map" hx-target="article" hx-swap="innerHTML"><i class="fa fa-map-marker"></i>Map</li>
+                    <li hx-get="[[language]]/timeline" hx-target="article" hx-swap="innerHTML"><i class="fa fa-clock-o"></i>Timeline</li>
+                    <li hx-get="[[language]]/contribute" hx-target="article" hx-swap="innerHTML"><i class="fa fa-pencil"></i>Contribute</li>
                     <li class="nav-dropdown">
                         <details>
                             <summary><i class="fa fa-language"></i>Language</summary>
                             <ul style="display: block;">
-                                <li><a href="javascript:void(0)">English</a></li>
-                                <li><a href="javascript:void(0)">中文</a></li>
-                                <li><a href="javascript:void(0)">Русский</a></li>
-                                <li><a href="javascript:void(0)">日本語</a></li>
+                                <li><a onclick="switch_lang('en');">English</a></li>
+                                <li><a onclick="switch_lang('zh');">中文</a></li>
+                                <li><a onclick="switch_lang('ru');">Русский</a></li>
+                                <li><a onclick="switch_lang('ja');">日本語</a></li>
                             </ul>
                         </details>
                     </li>
@@ -44,10 +44,10 @@
     </header>
     <main>
         <aside>
-            <nav hx-get="[[aside_htmx_url]]" hx-trigger="load" hx-target="this">
+            <nav hx-get="[[language]][[aside_htmx_url]]" hx-trigger="load" hx-target="this">
             </nav>
         </aside>
-        <article hx-get="[[article_htmx_url]]" hx-trigger="load" hx-target="this">
+        <article hx-get="[[language]][[article_htmx_url]]" hx-trigger="load" hx-target="this">
         </article>
     </main>
     <footer>

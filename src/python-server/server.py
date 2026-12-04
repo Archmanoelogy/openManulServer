@@ -8,7 +8,7 @@ import servUtils.htmx_tpl as hx
 import dataUtils.dataService as datServ
 
 
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = 8080
 
 class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
@@ -21,9 +21,13 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
         _is_htmx = self.headers.get('Hx-Request') == 'true'
         _split_path = _path.split("/")
         print(_split_path)
-        if _split_path[0] == "":
-            _split_path[0] = "list"
         
+        # css, js
+        if self.path.endswith((".js", ".css")):
+            super().do_GET()
+            return
+        
+        # img & ref
         if _split_path[0] == "image":
             '''image/manul/{imgID}'''
             pic_path = "/".join([om_data_dir, "data", "individuals", _split_path[1], "image", _split_path[2]])
@@ -56,7 +60,33 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
             except:
                 self.send_error(404, "Reference not found")
                 return
-        elif _split_path[0] == "gallery":
+        
+        # redirect
+        if _split_path[0] == "":
+            self.send_response(302)
+            self.send_header("Location", "/en/list")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        elif _split_path[0].lower() not in ("zh", "en", "ru", "ja"):
+            self.send_response(302)
+            self.send_header("Location", f"/en/{_path}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        elif len(_split_path)==1:
+            self.send_response(302)
+            self.send_header("Location", f"/{_path}/list")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        
+        _lang = _split_path.pop(0).lower()
+        if len(_split_path)<1 or _split_path[0] == "": _split_path[0] = "list"
+        print(_lang)
+        
+        # html & htmx
+        if _split_path[0] == "gallery":
             '''/gallery/{ID}'''
             id = _querys.get("id", [None])[0]
             if id:
@@ -67,7 +97,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 images = []
             image_sections = []
             for image in images:
-                image_section = hx.fmt_gallery(image, "zh")
+                image_section = hx.fmt_gallery(image, _lang)
                 image_sections.append(image_section)
             html_snippet = "".join(image_sections)
         
@@ -77,12 +107,12 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 print("nav", "manul")
                 nav_indv_link = _split_path[2] if len(_split_path)>2 else "view"
                 manuls = om_database.getIndividuals().values()
-                html_snippet = hx.fmt_indiv_nav(manuls, nav_indv_link, "zh")
+                html_snippet = hx.fmt_indiv_nav(manuls, nav_indv_link, _lang)
             else:
                 # /nav/zoo
                 print("nav", "zoo")
                 zoos = om_database.getZoos().values()
-                html_snippet = hx.fmt_zoo_filter(zoos, "zh")
+                html_snippet = hx.fmt_zoo_filter(zoos, _lang)
         elif _split_path[0] in ('list', 'view', 'tree', 'map', 'timeline'):
             if _is_htmx:
                 print(_split_path[0], "htmx")
@@ -91,7 +121,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 if tab == "tree":
                     if param:
                         nodes, links = om_database.getTreeGridByID(param)
-                        html_snippet = hx.fmt_tree(nodes, links, om_database.manuls, "zh")
+                        html_snippet = hx.fmt_tree(nodes, links, om_database.manuls, _lang)
                     else:
                         html_snippet = "<p>please select an individual.</p>"
                 elif tab == "view":
@@ -99,7 +129,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                     if manul:
                         print("view", manul["ID"])
                         zoos = om_database.getZoos()
-                        html_snippet = hx.fmt_info(manul, zoos, "zh")
+                        html_snippet = hx.fmt_info(manul, zoos, _lang)
                     else:
                         print("view", "ID not found")
                         html_snippet = f"<p>ID {param} not found.</p>"
@@ -113,7 +143,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                         manuls = om_database.getIndividuals().values()
                     manul_sections = []
                     for manul in manuls:
-                        manul_section = hx.fmt_card(manul, "view", "zh")
+                        manul_section = hx.fmt_card(manul, "view", _lang)
                         manul_sections.append(manul_section)
                     html_snippet = "".join(manul_sections)
                 else:
@@ -125,6 +155,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 param = _split_path[1] if len(_split_path)>1 else "None"
                 html_snippet = om_page_template
                 html_snippet = html_snippet.replace("[[tab_title]]", tab.title())
+                html_snippet = html_snippet.replace("[[language]]", f"/{_lang}")
                 if tab == "view":
                     html_snippet = html_snippet.replace("[[aside_htmx_url]]", "/nav/manul/view")
                     html_snippet = html_snippet.replace("[[article_htmx_url]]", f"/view/{param}")
@@ -190,7 +221,10 @@ def run_server():
     print(f"om_serv_dir: {om_serv_dir}")
     print(f"om_data_dir: {om_data_dir}")
         
-    print(f" site: http://{HOST}:{PORT}")
+    if HOST=="0.0.0.0":
+        print(f" site: http://localhost:{PORT}")
+    else:
+        print(f" site: http://{HOST}:{PORT}")
     print(f" path: {base_dir}")
     print("press Ctrl+C to stop server...\n")
     

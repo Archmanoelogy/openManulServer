@@ -28,7 +28,7 @@ def fmt_card(indv, tab, lang):
     if "name" not in indv: raise Exception(f"""manul ID: {indv["ID"]} has no name.""")
     htmx = f"""
     <section class="card">
-        <a class="bm" name="{indv["ID"]}" href="/{tab}/{indv["ID"]}">
+        <a class="bm" name="{indv["ID"]}" href="/{lang}/{tab}/{indv["ID"]}">
             <div class="card-inner">
                 <div class="card-face card-front">
                     <img class="card-image" src="/image/manul/{indv.get("ImgID","")}.png" alt="">
@@ -138,9 +138,9 @@ def fmt_info(indv, zoos, lang):
         <div class="info-detail">{__auto_lang(indv.get("info",{"_":""}), lang)}</div>
         </a>
         {residents_div}
-        <div class="info-relats" hx-get="/tree/{indv["ID"]}" hx-trigger="load" hx-target="this">
+        <div class="info-relats" hx-get="/{lang}/tree/{indv["ID"]}" hx-trigger="load" hx-target="this">
         </div>
-        <div class="info-gallery" hx-get="/gallery?id={indv["ID"]}" hx-trigger="load" hx-target="this">
+        <div class="info-gallery" hx-get="/{lang}/gallery?id={indv["ID"]}" hx-trigger="load" hx-target="this">
         </div>
         {links_div}
     </section>
@@ -223,7 +223,7 @@ def fmt_indiv_nav(manuls, tab, lang):
         year_1 = manul.get("year_1", None)
         year_sub = ", "+year_1[:4] if year_1 else ""
         li_dom = f"""
-                    <li><a href="/{tab}/{manul["ID"]}" name="{manul["ID"]}">{__auto_lang(manul["name"], lang)+year_sub}</a></li>
+                    <li><a href="/{lang}/{tab}/{manul["ID"]}" name="{manul["ID"]}">{__auto_lang(manul["name"], lang)+year_sub}</a></li>
         """
         li_group[group_title] = li_group.get(group_title, []) + [li_dom]
     li_group_doms = []
