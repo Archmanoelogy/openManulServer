@@ -41,6 +41,8 @@ def __upward(nodes, links, current_node, litters, manuls):
         parents = [mother] + fathers
     else:
         parents = fathers
+    if len(parents)<1:
+        return
     
     parent_nodes = []
     n_parent = len(parents)+0.0
