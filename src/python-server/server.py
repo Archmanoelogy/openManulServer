@@ -5,6 +5,7 @@ import re
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import servUtils.htmx_tpl as hx
+import servUtils.i18n as i18n
 import dataUtils.dataService as datServ
 
 
@@ -168,6 +169,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                     #list
                     html_snippet = html_snippet.replace("[[aside_htmx_url]]", "/nav")
                     html_snippet = html_snippet.replace("[[article_htmx_url]]", "/list")
+                html_snippet = i18n.translate_html(html_snippet, _lang)
         else:
             if _is_htmx:
                 print("otherwise", "htmx")
