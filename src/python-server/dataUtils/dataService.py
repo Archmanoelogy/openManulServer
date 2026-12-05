@@ -81,6 +81,18 @@ class OpenManulDataService:
                 for kitten_id in kitten_ids:
                     if kitten_id and kitten_id not in self.manuls: raise Exception(f"minul ID not found: {kitten_id}")
                 self.litters[litter_id] = litter
+        
+        self.former_ids = {}
+        self.former_ids_reversed = {}
+        
+        filename = "/".join([path, "data", "individuals", "manul", "former_id.yaml"])
+        with open(filename, encoding="utf8") as f:
+            aliases = yaml.safe_load(f)
+            for alias in aliases:
+                former_id = alias["alias"]
+                manul_id = alias["ID"]
+                self.former_ids[former_id] = manul_id
+                self.former_ids_reversed[manul_id] = self.former_ids_reversed.get(manul_id, []) + [former_id]
 
     def __del__(self):
         pass

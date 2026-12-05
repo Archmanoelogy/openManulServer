@@ -133,7 +133,13 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                         html_snippet = hx.fmt_info(manul, zoos, _lang)
                     else:
                         print("view", "ID not found")
-                        html_snippet = f"<p>ID {param} not found.</p>"
+                        real_id = om_database.former_ids.get(param)
+                        if real_id:
+                            manul = om_database.getIndividualByID(real_id)
+                            zoos = om_database.getZoos()
+                            html_snippet = hx.fmt_info(manul, zoos, _lang)
+                        else:    
+                            html_snippet = f"<p>ID {param} not found.</p>"
                 elif tab == "list":
                     related_to = _querys.get("related_to", [None])[0]
                     if related_to:
