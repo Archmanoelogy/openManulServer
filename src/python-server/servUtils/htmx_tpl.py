@@ -117,7 +117,11 @@ def fmt_info(indv, zoos, lang):
     if type(residents) == list:
         residents_ul = []
         for place in residents:
-            duration = __lifetime({"year_1": place.get("from",{}).get("date",""),"year_2": place.get("to",{}).get("date","")}, lang)
+            t1 = place.get("from", "")
+            if t1 == "birth": t1 = indv.get("year_1","?")
+            t2 = place.get("to", "")
+            if t2 == "death": t2 = indv.get("year_2","?")
+            duration = __lifetime({"year_1": t1,"year_2": t2}, lang)
             if "nature" in place:
                 residents_ul.append(f"""<li><a class="info-nature"><span>{__auto_lang(place["nature"], lang)}</span><span>{duration}</span></a></li>""")
             elif "zoo" in place:
