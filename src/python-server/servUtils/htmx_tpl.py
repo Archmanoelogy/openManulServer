@@ -170,7 +170,9 @@ def fmt_info(indv, zoos, lang):
         <div class="info-gallery" hx-get="/{lang}/gallery?id={indv["ID"]}" hx-trigger="load" hx-target="this"></div>
         {links_div}
     </section>
-    <a class="switch" title="Tree" onclick="location.replace(location.href.replace('view', 'tree'))"><i class="fa fa-sitemap"></i></a>
+    <div class="switch">
+        <a class="switch" title="Tree" onclick="location.replace(location.href.replace('view', 'tree'))"><i class="fa fa-sitemap"></i></a>
+    </div>
     """
     return(htmx)
 
@@ -194,7 +196,9 @@ def fmt_tree(nodes, links, manuls, lang):
         <p class="empty">No relations in openManul Dataset yet.</p>
         </div>
         </div>
-        <a class="switch" title="View" onclick="location.replace(location.href.replace('tree', 'view'))"><i class="fa fa-id-card"></i></a>
+        <div class="switch">
+            <a class="switch" title="View" onclick="location.replace(location.href.replace('tree', 'view'))"><i class="fa fa-id-card"></i></a>
+        </div>
         """
         return(htmx)
     section_doms = "\n".join(sections)
@@ -218,7 +222,12 @@ def fmt_tree(nodes, links, manuls, lang):
     {path_doms}
     </svg>
     </div>
-    <a class="switch" title="View" onclick="location.replace(location.href.replace('tree', 'view'))"><i class="fa fa-id-card"></i></a>
+    <div class="switch">
+        <a class="switch" title="Zoom reset" onclick="treeview_zoomTo(this, 1.0)"><i class="fa fa-refresh"></i></a>
+        <a class="switch" title="Zoom out" onclick="treeview_zoom(this, 0.8)"><i class="fa fa-search-minus"></i></a>
+        <a class="switch" title="Zoom in" onclick="treeview_zoom(this, 1.25)"><i class="fa fa-search-plus"></i></a>
+        <a class="switch" title="View" onclick="location.replace(location.href.replace('tree', 'view'))"><i class="fa fa-id-card"></i></a>
+    </div>
     """
     return(htmx)
 

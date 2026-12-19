@@ -20,6 +20,20 @@ function nav_deselectAll(sender, event){
     }
 }
 
+function treeview_zoom(sender, factor){
+    const treeview = sender.closest('article').querySelector('.treeview');
+    let scale = treeview.style.getPropertyValue('--scale');
+    if (!scale) scale = 1.0;
+    scale *= factor;
+    treeview.style.setProperty('font-size', `${scale}em`);
+    treeview.style.setProperty('--scale', scale);
+}
+function treeview_zoomTo(sender, factor){
+    const treeview = sender.closest('article').querySelector('.treeview');
+    treeview.style.setProperty('font-size', `${factor}em`);
+    treeview.style.setProperty('--scale', factor);
+}
+
 function switch_lang(lang) {
     let split_path = window.location.pathname.split("/");
     split_path[1] = lang

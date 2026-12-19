@@ -105,6 +105,7 @@ class OpenManulDataService:
                 kitten_ids = litter["kittens"]
                 for kitten_id in kitten_ids:
                     if kitten_id and kitten_id not in self.manuls: raise Exception(f"minul ID not found: {kitten_id}")
+                if litter_id in self.litters: print(f"\n[warning] repeated litter_id: {litter_id}")
                 self.litters[litter_id] = litter
         
         self.former_ids = {}
