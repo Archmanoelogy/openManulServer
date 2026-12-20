@@ -834,3 +834,30 @@ div.info-relats div.switch
 {
     visibility: hidden;
 }
+
+/* ---- 窄屏 header 导航适配 ---- */
+@media (max-width: 720px)
+{
+	header nav ul li,
+	header nav li.nav-dropdown > details > summary
+	{
+        min-width: 3em;
+		text-align: center;
+    }
+    header nav ul li span
+	{
+        display: none;
+    }
+	header nav li i
+	{
+		padding-inline-end: 0;
+	}
+	main aside
+	{
+		display: none;
+	}
+	article
+	{
+		font-size: 0.45rem;
+	}
+}

@@ -174,30 +174,65 @@ function run_globe() {
 
     var popup_container = document.querySelector('#popup-container');
     // --- 交互 (重新校准拖拽方向) ---
-    canvas.addEventListener('mousedown', function (e) {
-        isDragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.style.touchAction = 'none';   // 关键：阻止浏览器把触摸当成滚动/缩放
+    canvas.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return; // 只响应左键
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
         canvas.style.cursor = 'grabbing';
+        canvas.setPointerCapture(e.pointerId);   // 捕获指针，拖出 canvas 也能继续收到事件
     });
-    window.addEventListener('mousemove', function (e) {
+
+    canvas.addEventListener('pointermove', function (e) {
         if (!isDragging) return;
         popup_container.innerHTML = "";
-        
+
         var dx = e.clientX - lastX, dy = e.clientY - lastY;
         lastX = e.clientX; lastY = e.clientY;
-        
-        // 标准拖拽手感：
-        // 鼠标向右拉，球体被向右拨动（所以经度逆向旋转）
-        // 鼠标向下拉，球体向下转（纬度正向旋转）
+
         rotY += dx * 0.0015 * (3.0 - scale);
         rotX += dy * 0.0015 * (3.0 - scale);
-        
-        // 限制纬度，防止翻转到极点
+
         rotX = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, rotX));
     });
-    window.addEventListener('mouseup', function () { 
-        isDragging = false; 
+
+    canvas.addEventListener('pointerup', function () {
+        isDragging = false;
         canvas.style.cursor = 'grab';
     });
+
+    canvas.addEventListener('pointercancel', function () {
+        isDragging = false;
+        canvas.style.cursor = 'grab';
+    });
+    
+    var pinchStartDist = 0, pinchStartScale = 1;
+
+    canvas.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 2) {
+            isDragging = false;   // 双指时停止旋转
+            pinchStartDist = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            pinchStartScale = scale;
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', function (e) {
+        if (e.touches.length === 2) {
+            e.preventDefault();
+            var dist = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            scale = pinchStartScale * (dist / pinchStartDist);
+            scale = Math.max(0.5, Math.min(2.7, scale));
+            marker_container.setAttribute("labelled", scale > 1.5);
+        }
+    }, { passive: false });
     
     var marker_container = document.querySelector('div#markers-container');
     function handleWheel(e) {

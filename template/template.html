@@ -28,13 +28,13 @@
         <div>
             <nav>
                 <ul>
-                    <li><a href="[[language]]/list"><i class="fa fa-list"></i>[[tab:List]]</a></li>
-                    <li><a href="[[language]]/map"><i class="fa fa-map-marker"></i>[[tab:Map]]</a></li>
-                    <li hx-get="[[language]]/timeline" hx-target="article" hx-swap="innerHTML"><i class="fa fa-clock-o"></i>[[tab:Timeline]]</li>
-                    <li hx-get="[[language]]/contribute" hx-target="article" hx-swap="innerHTML"><i class="fa fa-pencil"></i>[[tab:Contribute]]</li>
+                    <li><a href="[[language]]/list"><i class="fa fa-list"></i><span>[[tab:List]]</span></a></li>
+                    <li><a href="[[language]]/map"><i class="fa fa-map-marker"></i><span>[[tab:Map]]</span></a></li>
+                    <li hx-get="[[language]]/timeline" hx-target="article" hx-swap="innerHTML"><i class="fa fa-clock-o"></i><span>[[tab:Timeline]]</span></li>
+                    <li hx-get="[[language]]/contribute" hx-target="article" hx-swap="innerHTML"><i class="fa fa-pencil"></i><span>[[tab:Contribute]]</span></li>
                     <li class="nav-dropdown">
                         <details>
-                            <summary><i class="fa fa-language"></i>Language</summary>
+                            <summary><i class="fa fa-language"></i><span>Language</span></summary>
                             <ul style="display: block;">
                                 <li><a onclick="switch_lang('en');">English</a></li>
                                 <li><a onclick="switch_lang('zh');">中文</a></li>
