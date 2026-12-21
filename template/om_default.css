@@ -787,6 +787,14 @@ div.treeview svg
     overflow: visible;
     preserveAspectRatio: none;
 }
+div.treeview svg.vertical
+{
+    display: none;
+}
+div.treeview svg.horizontal
+{
+    display: unset;
+}
 div.treeview svg path
 {
     fill: none;
@@ -838,6 +846,10 @@ div.info-relats div.switch
 /* ---- 窄屏 header 导航适配 ---- */
 @media (max-width: 720px)
 {
+    header div:last-child
+    {
+        justify-content: right;
+    }
 	header nav ul li,
 	header nav li.nav-dropdown > details > summary
 	{
@@ -860,4 +872,22 @@ div.info-relats div.switch
 	{
 		font-size: 0.45rem;
 	}
+    div.treeview
+    {
+        grid-template-columns: repeat(var(--nrow), auto);
+        grid-template-rows: repeat(var(--ncol), auto);
+    }
+    div.treeview section.card
+    {
+        grid-column: calc(var(--y) + 1);
+        grid-row: calc(var(--x) + 1);
+    }
+    div.treeview svg.vertical
+    {
+        display: unset;
+    }
+    div.treeview svg.horizontal
+    {
+        display: none;
+    }
 }

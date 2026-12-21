@@ -207,7 +207,8 @@ def fmt_tree(nodes, links, manuls, lang):
         return(htmx)
     section_doms = "\n".join(sections)
     
-    paths = []
+    paths_h = []
+    paths_v = []
     for link in links:
         rr = 0.075
         x0, y0 = link[0:2]
@@ -215,15 +216,22 @@ def fmt_tree(nodes, links, manuls, lang):
         yh = max(y0, y1) - 0.5
         xd = 1 if x1>x0 else -1 if x1<x0 else 0
         yd = 1 if y1>y0 else -1 if y1<y0 else 0
-        path = f"""<path d="M{x0},{y0} L{x0},{yh-yd*rr} Q{x0},{yh},{x0+xd*rr},{yh} L{x1-xd*rr},{yh} Q{x1},{yh},{x1},{yh+yd*rr} L{x1},{y1}"></path>"""
-        paths.append(path)
-    path_doms = "\n".join(paths)
+        path_h = f"""<path d="M{x0},{y0} L{x0},{yh-yd*rr} Q{x0},{yh},{x0+xd*rr},{yh} L{x1-xd*rr},{yh} Q{x1},{yh},{x1},{yh+yd*rr} L{x1},{y1}"></path>"""
+        paths_h.append(path_h)
+        path_v = f"""<path d="M{y0},{x0} L{yh-yd*rr},{x0} Q{yh},{x0},{yh},{x0+xd*rr} L{yh},{x1-xd*rr} Q{yh},{x1},{yh+yd*rr},{x1} L{y1},{x1}"></path>"""
+        paths_v.append(path_v)
+        
+    path_doms_h = "\n".join(paths_h)
+    path_doms_v = "\n".join(paths_v)
     
     htmx = f"""
     <div class="treeview" style="--ncol:{ncol};--nrow:{nrow};">
     {section_doms}
-    <svg viewbox="-0.5 -0.5 {ncol} {nrow}">
-    {path_doms}
+    <svg class="horizontal" viewbox="-0.5 -0.5 {ncol} {nrow}">
+    {path_doms_h}
+    </svg>
+    <svg class="vertical" viewbox="-0.5 -0.5 {nrow} {ncol}">
+    {path_doms_v}
     </svg>
     </div>
     <div class="switch">
