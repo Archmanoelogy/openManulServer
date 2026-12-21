@@ -66,6 +66,24 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
             except:
                 self.send_error(404, "Reference not found")
                 return
+        elif _split_path[0] == "resource":
+            '''resource/{file}'''
+            resource_name = _split_path[1].lower()
+            res_path = "/".join([om_serv_dir, "template", "resource", resource_name])
+            if os.path.exists(res_path) and resource_name.endswith('.png'):
+                print("resource", resource_name)
+                with open(res_path, "rb") as f:
+                    content = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(content)))
+                self.end_headers()
+                self.wfile.write(content)
+                return
+            else:
+                print("resource", 'not-found')
+                self.send_error(404, "Resource not found")
+                return
         elif _split_path[0] == "data":
             data_entry = _split_path[1]
             print("data", data_entry)

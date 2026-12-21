@@ -46,12 +46,17 @@ def __lifetime(desc, lang):
 
 def fmt_card(indv, tab, lang):
     if "name" not in indv: raise Exception(f"""manul ID: {indv["ID"]} has no name.""")
+    if "ImgID" in indv:
+        image_src = f"""/image/manul/{indv.get("ImgID","")}.png"""
+    else:
+        rand_id = sum([i for i in indv["ID"].encode()]) % 4
+        image_src = "/resource/default_%02d.png"%(rand_id,)
     htmx = f"""
     <section class="card">
         <a class="bm" name="{indv["ID"]}" href="/{lang}/{tab}/{indv["ID"]}">
             <div class="card-inner">
                 <div class="card-face card-front">
-                    <img class="card-image" src="/image/manul/{indv.get("ImgID","")}.png" alt="">
+                    <img class="card-image" src="{image_src}" alt="">
                     <div class="card-overlay">
                         <h2 class="card-title">{__auto_lang(indv["name"], lang)}</h2>
                         <p class="card-description">{__lifetime(indv, lang)}</p>
