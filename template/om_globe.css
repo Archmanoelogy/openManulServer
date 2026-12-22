@@ -82,7 +82,7 @@ article:has(> canvas.globe)
 }
 #markers-container a {
     white-space: nowrap;
-    font-size: 0.7em;
+    font-size: 0.7rem;
     color: var(--theme-dark);
     visibility: hidden;
     text-shadow:

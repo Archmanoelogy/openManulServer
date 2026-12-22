@@ -23,6 +23,7 @@ body
     margin: 0;
     height: 100vh;
     height: 100dvh;
+    min-width: 320px;
     font-family: system-ui, —apple-system, Helvetica, Arial, sans-serif;
 }
 header
@@ -47,7 +48,9 @@ header > div:first-child
 {
     flex: 0 0 auto;
     min-width: 10.25em;
-    padding-inline-start: 0.75em;
+    padding-inline-start: 0.25em;
+    display: flex;
+    flex-direction: row;
 }
 header > div:last-child
 {
@@ -56,12 +59,22 @@ header > div:last-child
     align-self: stretch;
     align-items: flex-end;
     display: flex;
+    min-width: 132px;
+}
+header img
+{
+    width: 2.5em;
+    height: 2.5em;
+    margin: auto;
+    border-radius: 0.5em;
+    object-fit: cover;
+    display: block;
 }
 header h1
 {
     font-size: 1.25em;
     font-weight: 900;
-    margin: 0;
+    margin: 0 0.75 0 0.25em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -735,27 +748,6 @@ section.info .info-links li a
     text-decoration: none;
     color: inherit;
 }
-@media (max-width: 40em)
-{
-    section.info
-    {
-        padding: 1em 1em 2em;
-    }
-    section.info .info-alias,
-    section.info .info-residents,
-    section.info .info-relats,
-    section.info .info-gallery,
-    section.info .info-links
-    {
-        flex-direction: column;
-        gap: 0.25em;
-    }
-    section.info .info-relats .sections,
-    section.info .info-gallery .sections
-    {
-        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
-    }
-}
 div.treeview
 {
     display: grid;
@@ -843,35 +835,47 @@ div.info-relats div.switch
     visibility: hidden;
 }
 
-/* ---- 窄屏 header 导航适配 ---- */
-@media (max-width: 720px)
+@media (max-width: 45em)
 {
+    section.info .info-alias,
+    section.info .info-residents,
+    section.info .info-relats,
+    section.info .info-gallery,
+    section.info .info-links
+    {
+        margin-inline: 0;
+    }
+    /* section.info .info-relats .sections, */
+    /* section.info .info-gallery .sections */
+    /* { */
+        /* grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); */
+    /* } */
     header div:last-child
     {
         justify-content: right;
     }
-	header nav ul li,
-	header nav li.nav-dropdown > details > summary
-	{
+    header nav ul li,
+    header nav li.nav-dropdown > details > summary
+    {
         min-width: 3em;
-		text-align: center;
+        text-align: center;
     }
     header nav ul li span
-	{
+    {
         display: none;
     }
-	header nav li i
-	{
-		padding-inline-end: 0;
-	}
-	main aside
-	{
-		display: none;
-	}
-	article
-	{
-		font-size: 0.45rem;
-	}
+    header nav li i
+    {
+        padding-inline-end: 0;
+    }
+    main aside
+    {
+        display: none;
+    }
+    article
+    {
+        font-size: 0.45rem;
+    }
     div.treeview
     {
         grid-template-columns: repeat(var(--nrow), auto);
