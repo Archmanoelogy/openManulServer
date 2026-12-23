@@ -34,6 +34,12 @@ function treeview_zoomTo(sender, factor){
     treeview.style.setProperty('--scale', factor);
 }
 
+function treeview_scrollInto(manul_id){
+    const title = document.querySelector('.info-title');
+    const tree_card = document.querySelector(`.treeview a.bm[name="${manul_id}"]`);
+    tree_card?.scrollIntoView() || title?.scrollIntoView();
+}
+
 function switch_lang(lang) {
     let split_path = window.location.pathname.split("/");
     split_path[1] = lang

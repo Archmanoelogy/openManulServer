@@ -169,8 +169,9 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 param = _split_path[1] if len(_split_path)>1 else None
                 if tab == "tree":
                     if param:
+                        tab = _querys.get("tab", ["tree"])[0]
                         nodes, links = om_database.getTreeGridByID(param)
-                        html_snippet = hx.fmt_tree(nodes, links, om_database.manuls, _lang)
+                        html_snippet = hx.fmt_tree(nodes, links, om_database.manuls, tab, _lang)
                     else:
                         html_snippet = "<p>please select an individual.</p>"
                 elif tab == "view":

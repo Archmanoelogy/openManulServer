@@ -44,13 +44,16 @@ def __lifetime(desc, lang):
     result = re.sub(r'\.[SQ][1-4]', lambda x: season_and_quarter[x.group(0)], result)
     return(result)
 
-def fmt_card(indv, tab, lang):
-    if "name" not in indv: raise Exception(f"""manul ID: {indv["ID"]} has no name.""")
+def __default_image(indv):
     if "ImgID" in indv:
-        image_src = f"""/image/manul/{indv.get("ImgID","")}.png"""
+        return(f"""/image/manul/{indv.get("ImgID","")}.png""")
     else:
         rand_id = sum([i for i in indv["ID"].encode()]) % 4
-        image_src = "/resource/default_%02d.png"%(rand_id,)
+        return("/resource/default_%02d.png"%(rand_id,))
+
+def fmt_card(indv, tab, lang):
+    if "name" not in indv: raise Exception(f"""manul ID: {indv["ID"]} has no name.""")
+    image_src = __default_image(indv)
     htmx = f"""
     <section class="card">
         <a class="bm" name="{indv["ID"]}" href="/{lang}/{tab}/{indv["ID"]}">
@@ -160,13 +163,14 @@ def fmt_info(indv, zoos, lang):
     else:
         links_div = u""
         
+    image_src = __default_image(indv)
     htmx = f"""
     <section class="info">
         <h2 class="info-title">{__auto_lang(indv["name"], lang)}</h2>
         <p class="info-year">{__lifetime(indv, lang)}</p>
         {alias_div}
         <div class="info-image">
-            <img src="/image/manul/{indv.get("ImgID","")}.png" alt="">
+            <img src="{image_src}" alt="">
             <span>图源：</span><a href="{escape(indv.get("ImgLink",""))}">{indv.get("ImgAuthor","")}</a>
         </div>
         <a class="bm" name="{indv["ID"]}">
@@ -174,7 +178,7 @@ def fmt_info(indv, zoos, lang):
         </a>
         {residents_div}
         <span>亲缘：</span>
-        <div class="info-relats" hx-get="/{lang}/tree/{indv["ID"]}" hx-trigger="load" hx-target="this"></div>
+        <div class="info-relats" hx-get="/{lang}/tree/{indv["ID"]}?tab=view" hx-trigger="load" hx-target="this"></div>
         <span>图集：</span>
         <div class="info-gallery" hx-get="/{lang}/gallery?id={indv["ID"]}" hx-trigger="load" hx-target="this"></div>
         {links_div}
@@ -185,7 +189,7 @@ def fmt_info(indv, zoos, lang):
     """
     return(htmx)
 
-def fmt_tree(nodes, links, manuls, lang):
+def fmt_tree(nodes, links, manuls, tab, lang):
     ncol = max([x[1] for x in nodes]) + 1
     nrow = max([x[2] for x in nodes]) + 1
     
@@ -195,7 +199,7 @@ def fmt_tree(nodes, links, manuls, lang):
         x = node[1]
         y = node[2]
         indv = manuls[manul_id]
-        section = fmt_card(indv, "tree", lang)
+        section = fmt_card(indv, tab, lang)
         section = section.replace("""<section class="card">""", f"""<section class="card" style="--x:{x};--y:{y};">""")
         sections.append(section)
     
@@ -245,6 +249,9 @@ def fmt_tree(nodes, links, manuls, lang):
         <a class="switch" title="Zoom in" onclick="treeview_zoom(this, 1.25)"><i class="fa fa-search-plus"></i></a>
         <a class="switch" title="View" onclick="location.replace(location.href.replace('tree', 'view'))"><i class="fa fa-id-card"></i></a>
     </div>
+    <script>
+    treeview_scrollInto(`{nodes[0][0]}`);
+    </script>
     """
     return(htmx)
 

@@ -580,12 +580,18 @@ section.info > span
 {
     margin-bottom: 0;
 }
+section.info .info-residents ul
+{
+    overflow: scroll;
+    scrollbar-width: none;
+}
 section.info .info-relats
 {
     background: var(--theme-light);
     width: auto;
     height: max-content;
     overflow: scroll;
+    box-shadow: 0 0.25em 0.75em var(--theme-transparent-60);
 }
 section.info span
 {
@@ -622,6 +628,7 @@ section.info .info-residents ul
 section.info .info-residents li a
 {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.5em;
     padding: 0.1em 0.5em;
@@ -837,6 +844,15 @@ div.info-relats div.switch
 
 @media (max-width: 45em)
 {
+    section.info
+    {
+        max-width: unset;
+        padding-inline: 8px;
+    }
+    section.info .info-image img
+    {
+        max-height: unset;
+    }
     section.info .info-alias,
     section.info .info-residents,
     section.info .info-relats,
@@ -845,11 +861,10 @@ div.info-relats div.switch
     {
         margin-inline: 0;
     }
-    /* section.info .info-relats .sections, */
-    /* section.info .info-gallery .sections */
-    /* { */
-        /* grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); */
-    /* } */
+    section.info .info-relats
+    {
+        max-height: 90em;
+    }
     header div:last-child
     {
         justify-content: right;
@@ -872,7 +887,7 @@ div.info-relats div.switch
     {
         display: none;
     }
-    article
+    div.info-relats
     {
         font-size: 0.45rem;
     }
