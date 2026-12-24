@@ -28,8 +28,8 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
         if self.path.endswith((".js", ".css", "json", ".icon")):
             super().do_GET()
             return
-        elif _split_path[0] == "globe.html":
-            print("globe", "test")
+        elif _split_path[0] == "timeline.html":
+            print("timeline", "test")
             super().do_GET()
             return
         

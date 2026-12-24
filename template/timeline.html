@@ -1,0 +1,81 @@
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta itemprop="name" content="[[meta:Name]]">
+    <meta itemprop="image" content="/resource/profile.png">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/resource/profile.png">
+    <meta name="description" itemprop="description" content="[[meta:Description]]">
+    <title>OpenManul</title>
+    <link rel="icon" href="/resource/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/resource/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="/om_default.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="/om_globe.css">
+    <script src="/library/h3-js.umd.js"></script>
+    <script src="/library/htmx.min.js"></script>
+	<!--script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script-->
+    <!--script src="https://unpkg.com/htmx.org@1.9.10"></script-->
+    <script src="/om_loader.js"></script>
+	<script src="/om_globe.js"></script>
+</head>
+<body>
+    <header>
+        <div>
+			<img src="/resource/profile.png" alt="">
+            <h1><span>OpenManul</span><br><span style="font-size:1rem;">[[tab_title]]</span></h1>
+        </div>
+        <div>
+            <nav>
+                <ul>
+                    <li><a href="[[language]]/list"><i class="fa fa-list"></i><span>[[tab:List]]</span></a></li>
+                    <li><a href="[[language]]/map"><i class="fa fa-map-marker"></i><span>[[tab:Map]]</span></a></li>
+                    <li hx-get="[[language]]/timeline" hx-target="article" hx-swap="innerHTML"><i class="fa fa-clock-o"></i><span>[[tab:Timeline]]</span></li>
+                    <li hx-get="[[language]]/contribute" hx-target="article" hx-swap="innerHTML"><i class="fa fa-pencil"></i><span>[[tab:Contribute]]</span></li>
+                    <li class="nav-dropdown">
+                        <details>
+                            <summary><i class="fa fa-language"></i><span>Language</span></summary>
+                            <ul style="display: block;">
+                                <li><a onclick="switch_lang('en');">English</a></li>
+                                <li><a onclick="switch_lang('zh');">中文</a></li>
+                                <li><a onclick="switch_lang('ru');">Русский</a></li>
+                                <li><a onclick="switch_lang('ja');">日本語</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <aside>
+            <nav hx-get="[[language]][[aside_htmx_url]]" hx-trigger="load" hx-target="this">
+            </nav>
+        </aside>
+        <article ahx-get="[[language]][[article_htmx_url]]" ahx-trigger="load" ahx-target="this">
+			<div class="timeline" style="--min:2004;--max:2020;">
+				<section class="timeline" style="--l:2008.92;--r:2012.5;">
+					<a class="bm" name="Karaganda_wild" href="/en/tree/Karaganda_wild">
+						<div class="card-inner">
+							<img src="/image/manul/Karaganda_wild_001.png" alt="">
+							<div><h2>Karaganda</h2></div>
+						</div>
+					</a>
+				</section>
+				<section class="timeline" style="--l:2012.5;--r:2018.25;">
+					<a class="bm" name="Karaganda_wild" href="/en/tree/Karaganda_wild">
+						<div class="card-inner">
+							<img src="/image/manul/Karaganda_wild_001.png" alt="">
+							<div><h2>Karaganda</h2></div>
+						</div>
+					</a>
+				</section>
+			</div>
+        </article>
+    </main>
+    <footer>
+        <a href="https://github.com/Archmanoelogy/openManul">Archmanoelogy</a>
+    </footer>
+</body>
+</html>

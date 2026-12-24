@@ -78,7 +78,6 @@ class OpenManulDataService:
                 if manul_id in self.manuls:
                     no_image_yet = "ImgID" not in self.manuls[manul_id]
                     is_cover_img = img.get("cover", False)
-                    if is_cover_img: print(image_id)
                     if no_image_yet or is_cover_img:
                         self.manuls[manul_id]["ImgID"] = image_id
                         self.manuls[manul_id]["ImgAuthor"] = img.get("author","")
@@ -159,7 +158,7 @@ class OpenManulDataService:
         related_ids = list(dict.fromkeys(parents + partners + children))
         related_rec = {x:self.manuls[x] for x in related_ids}
         return related_rec
-    
+	
     def getTreeGridByID(self, core_id):
         return(tree.family_tree_by_core(core_id, self.litters, self.manuls))
     

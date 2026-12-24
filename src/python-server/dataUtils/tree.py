@@ -145,7 +145,7 @@ def __uniq(nodes):
     
     return(new_nodes)
 
-def __layout(nodes):
+def __layout(nodes, links):
     xs = set([n[1] for n in nodes])
     ys = set([n[2] for n in nodes])
     xs = sorted(list(xs))
@@ -160,13 +160,20 @@ def __layout(nodes):
     
     layout_nodes = []
     for n in nodes:
-        layout_nodes.append(tuple([n[0], x_map[n[1]], y_map[n[2]], *n[3:6]]))
+        id = n[0]
+        col = x_map[n[1]]
+        row = y_map[n[2]]
+        layout_nodes.append(tuple([id, col, row, col, col, n[5], id in links]))
+    
+    raw_links = dict(links)
+    
+    
     return(layout_nodes)
     
 def family_tree_by_core(manul_id, litters, manuls):
     nodes, links = __build_family_tree(manul_id, litters, manuls)
     nodes = __uniq(nodes)
-    nodes = __layout(nodes)
+    nodes = __layout(nodes, links)
     id_map = {}
     for idx, node in enumerate(nodes):
         id_map[node[0]] = idx
