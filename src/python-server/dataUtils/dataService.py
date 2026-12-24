@@ -76,7 +76,10 @@ class OpenManulDataService:
                 manul_id = "_".join(image_id.split("_")[:-1])
                 self.image_credits[image_id] = {**img, **{"ID": manul_id}}
                 if manul_id in self.manuls:
-                    if "ImgID" not in self.manuls[manul_id]:
+                    no_image_yet = "ImgID" not in self.manuls[manul_id]
+                    is_cover_img = img.get("cover", False)
+                    if is_cover_img: print(image_id)
+                    if no_image_yet or is_cover_img:
                         self.manuls[manul_id]["ImgID"] = image_id
                         self.manuls[manul_id]["ImgAuthor"] = img.get("author","")
                         self.manuls[manul_id]["ImgLink"] = img.get("link",".")
