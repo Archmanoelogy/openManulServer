@@ -1,6 +1,7 @@
 # -*- coding: UTF-8 -*-
 import json
 import yaml
+from math import log2, ceil
 
 """
 node = tuple([manul_id, x, y, w, h, relation])
@@ -46,13 +47,17 @@ def __upward(nodes, links, current_node, litters, manuls):
     
     parent_nodes = []
     n_parent = len(parents)+0.0
+    if n_parent>2:
+        n_parent = 2**ceil(log2(n_parent))-1
     x, y, w, h = current_node[1:5]
     p_w, p_h = w/n_parent, h/2.0
     p_y = y - p_h/2.0
     x0 = x - w
     for idx, p_id in enumerate(parents):
         status = "m" if mother and idx==0 else "f"
-        p_x = x0 + (2*idx+1)*p_w
+        # p_x = x0 + (2*idx+1)*p_w # 左右均衡的作法：这样会在父母之间加一个空格，x轴方向会很宽
+        # p_x = x0 + (idx+1)*p_w   # 父系垂直布局
+        p_x = x0 + (idx+2)*p_w     # 母系垂直布局
         p_node = tuple([p_id, p_x, p_y, p_w, p_h, current_node[5]+status])
         __upward(nodes, links, p_node, litters, manuls)
         parent_nodes.append(p_node)
@@ -78,6 +83,9 @@ def __downward(nodes, links, current_node, litters, manuls):
     
     child_nodes = []
     n_child = len(children)+0.0
+    if n_child>1:
+        n_child = 2**ceil(log2(n_child))-1
+    
     x, y, w, h = current_node[1:5]
     c_w, c_h = w/n_child, h/2.0
     c_y = y + c_h/2.0
