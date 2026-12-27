@@ -54,24 +54,26 @@
             </nav>
         </aside>
         <article ahx-get="[[language]][[article_htmx_url]]" ahx-trigger="load" ahx-target="this">
-			<div class="timeline" style="--min:2004;--max:2020;">
-				<section class="timeline" style="--l:2008.92;--r:2012.5;">
-					<a class="bm" name="Karaganda_wild" href="/en/tree/Karaganda_wild">
-						<div class="card-inner">
-							<img src="/image/manul/Karaganda_wild_001.png" alt="">
-							<div><h2>Karaganda</h2></div>
-						</div>
-					</a>
-				</section>
-				<section class="timeline" style="--l:2012.5;--r:2018.25;">
-					<a class="bm" name="Karaganda_wild" href="/en/tree/Karaganda_wild">
-						<div class="card-inner">
-							<img src="/image/manul/Karaganda_wild_001.png" alt="">
-							<div><h2>Karaganda</h2></div>
-						</div>
-					</a>
-				</section>
-			</div>
+			<sections class="timeline" style="--min:2004;--max:2020;">
+                <section class="timeline" name="Karaganda_wild">
+                    <div class="timeline-title">
+                        <a class="bm" name="Karaganda_wild" href="/en/tree/Karaganda_wild">
+                        <img src="/image/manul/Karaganda_wild_001.png" alt="">
+                        <div>Karaganda</div>
+                        </a>
+                    </div>
+                    <div class="timeline-segments">
+                        <div class="timeline-segment" style="--l:2008.92;--r:2012.5;">
+                            <p class="zoo">Karagandy Zoo</p>
+                            <p class="bar">2008.12 - 2012.06</p>
+                        </div>
+                        <div class="timeline-segment" style="--l:2012.5;--r:2018.25;">
+                            <p class="zoo">Novisibrisk Zoo</p>
+                            <p class="bar">2012.06 - 2018.03</p>
+                        </div>
+                    </div>
+                </section>
+			</sections>
         </article>
     </main>
     <footer>

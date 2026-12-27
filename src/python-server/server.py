@@ -213,6 +213,10 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                     else:
                         print("zoo", "ID not found") 
                         html_snippet = f"<p>ID {param} not found.</p>"
+                elif tab == "timeline":
+                    manuls = om_database.getIndividuals()
+                    zoos = om_database.getZoos()
+                    html_snippet = hx.fmt_timeline(manuls, zoos, _lang)
                 else:
                     super().do_GET()
                     return
@@ -236,7 +240,8 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                     html_snippet = html_snippet.replace("[[aside_htmx_url]]", "/nav")
                     html_snippet = html_snippet.replace("[[article_htmx_url]]", f"/zoo/{param}")
                 elif tab == 'timeline':
-                    html_snippet = f"<p>This is {tab} page</p>"
+                    html_snippet = html_snippet.replace("[[aside_htmx_url]]", "/nav")
+                    html_snippet = html_snippet.replace("[[article_htmx_url]]", f"/timeline/{param}")
                 else:
                     #list
                     html_snippet = html_snippet.replace("[[aside_htmx_url]]", "/nav")

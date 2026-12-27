@@ -431,7 +431,7 @@ article
 }
 article:has(> section.info),
 article:has(> div.treeview),
-article:has(> div.timeline)
+article:has(> sections.timeline)
 {
     display: block;
 }
@@ -842,39 +842,103 @@ div.info-relats div.switch
 {
     visibility: hidden;
 }
-div.timeline
+.timeline-segements
 {
     display: flex;
 	flex-direction: column;
     position: relative;
 }
-div.timeline section.timeline
+.timeline-segments .timeline-segment
 {
+    position: absolute;
 	height: 3em;
-    margin-inline-start: calc(((var(--l) - var(--min)) / (var(--max) - var(--min))) * 100%);
-	margin-inline-end: calc(((var(--max) - var(--r)) / (var(--max) - var(--min))) * 100%);
-	overflow: hidden;
-	background: var(--theme-midst);
-	border-radius: 0.5em;
-	box-shadow: 0 0em 0.25em var(--theme-gray-75);
+    padding-inline: 0.1em;
+    left: calc(((var(--l) - var(--min)) / (var(--max) - var(--min))) * 100%);
+	right: calc(((var(--max) - var(--r)) / (var(--max) - var(--min))) * 100%);
+	display: flex;
+    flex-direction: column;
 }
-div.timeline section.timeline img
+.timeline-segment p
+{
+    padding-inline: 1em;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: normal;
+}
+.timeline-segment p.zoo
+{
+    flex: 3;
+    align-content: end;
+    color: var(--theme-dark);
+    background: inherit;
+}
+.timeline-segment p.zoo:hover
+{
+    z-index: 9;
+    font-weight: 900;
+    text-shadow:
+        2px 0 #fff, -2px 0 #fff,
+        0 2px #fff, 0 -2px #fff;
+    overflow: visible;
+    width: max-content;
+}
+.timeline-segment p.bar
+{
+    flex: 1;
+    align-content: center;
+    font-size: 0.5em;
+    color: var(--theme-white);
+    background: var(--theme-midst);
+    box-shadow: 0 0em 0.25em var(--theme-gray-75);
+    border-radius: 0.5em;
+    margin-block-end: 0.5em;
+}
+sections.timeline
+{
+    position: absolute;
+    inset: 1em 1em 1em 18em;
+}
+section.timeline
+{
+    display: flex;
+    height: 3em;
+    margin-block: 0.5em;
+}
+section.timeline:nth-child(odd)
+{
+    background: var(--theme-transparent-99);
+}
+section.timeline .timeline-title
+{
+    flex: 0 5em;
+    margin-inline-start: calc(0.5em - 18em);
+}
+section.timeline .timeline-title a
+{
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    text-decoration: none;
+    color: var(--theme-dark);
+}
+section.timeline .timeline-title a img
 {
     height: 100%;
     width: auto;
+    border-radius: 12.5%;
 }
-div.timeline section.timeline div
+section.timeline .timeline-title a div
 {
-	color: var(--theme-white);
-    align-items: center;
-    display: inline-flex;
+    height: 100%;
+    width: 12em;
+    align-content: center;
+    padding-inline: 1em;
 }
-div.timeline section.timeline div h2
+section.timeline .timeline-segments
 {
-	margin-inline-start: 0.5em;
-	font-size: 0.9em;
+    flex: 1;
 }
-
 
 @media (max-width: 45em)
 {
