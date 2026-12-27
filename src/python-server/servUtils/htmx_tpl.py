@@ -1,8 +1,10 @@
 # -*- coding: UTF-8 -*-
 import re
 from html import escape
+from datetime import datetime
 
 regexpr_year = re.compile(r"^((~/)?)([0-9\.QS\?]+)((/?~)?)$")
+date_map = {"Q1": "02.14", "Q2": "05.15", "Q3": "08.15", "Q4": "11.15", "S1": "03.21", "S2": "06.22", "S3": "09.23", "S4": "12.22"}
 
 def __auto_lang(desc, lang, lang_order=None):
     if type(desc)==str:
@@ -252,6 +254,86 @@ def fmt_tree(nodes, links, manuls, tab, lang):
     <script>
     treeview_scrollInto(`{nodes[0][0]}`);
     </script>
+    """
+    return(htmx)
+
+def __decodeDate(date):
+    """
+    2025.02 -> 2025.02.15 -> 2025 + 1/12.0 + 14/12.0/32.0 = 2025.1224
+    2013.S2 -> 2013.06.22 -> 2013 + 5/12.0 + 21/12.0/32.0 = 2013.4714
+    ~/ /~ ~ will be omit
+    """
+    if not date: return(0)
+    search = regexpr_year.search(date)
+    if not search: return([])
+    date_point = search.group(3)
+    year, month, day = (date_point.split(".")+[None]*3)[:3]
+    if not year: return(0)
+    result = int(year)
+    if not month: return(result)
+    if month in date_map.keys():
+        month, day = date_map[month].split(".")
+    result += (int(month)-1)/12.0
+    if not day: return(result)
+    result += (int(day)-1)/12.0/32.0
+    return(result)
+
+def fmt_timeline(manuls, zoos, lang):
+    residents = [m for m in manuls.values() if "residents" in m]
+    print([m["ID"] for m in residents])
+    sections = []
+    t_min = float('+inf')
+    t_max = float('-inf')
+    for m in residents:
+        manul_id = m["ID"]
+        indv = manuls[manul_id]
+        text_name = __auto_lang(indv["name"], lang)
+        segments = []
+        for res_info in indv.get("residents", []):
+            text_duration = __lifetime(indv, lang)
+            if "nature" in res_info:
+                text_zoo = __auto_lang(res_info["nature"], lang)
+            else:
+                zoo_id = res_info["zoo"]
+                zoo = zoos[zoo_id]["name"]
+                text_zoo = __auto_lang(zoo, lang)
+            _from = res_info.get("from")
+            _to   = res_info.get("to")
+            if _from == "birth": _from = indv.get("year_1")
+            if _to   == "death": _to   = indv.get("year_2")
+            if _from and not _to:
+                _to = datetime.now().strftime("%Y.%m.%d")
+            t1 = __decodeDate(_from)
+            t2 = __decodeDate(_to)
+            if not 0 < t1 < t2: continue
+            if t_max < t2: t_max = t2
+            if t_min > t1: t_min = t1
+            segment = f"""
+            <div class="timeline-segment" style="--l:{t1};--r:{t2};">
+                <p class="zoo">{text_zoo}</p>
+                <p class="bar">{text_duration}</p>
+            </div>
+            """
+            segments.append(segment)
+        url_image = __default_image(indv)
+        section = f"""
+        <section class="timeline" name="{manul_id}">
+            <div class="timeline-title">
+                <a class="bm" name="{manul_id}" href="/{lang}/timeline/{manul_id}">
+                <img src="{url_image}" alt="">
+                <div>{text_name}</div>
+                </a>
+            </div>
+            <div class="timeline-segments">
+                {"\n".join(segments)}
+            </div>
+        </section>
+        """
+        sections.append(section)
+    htmx = f"""
+    <sections class="timeline" style="--min:{t_min};--max:{t_max};">
+    {"\n".join(sections)}
+    </sections>
     """
     return(htmx)
 
