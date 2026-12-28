@@ -842,7 +842,7 @@ div.info-relats div.switch
 {
     visibility: hidden;
 }
-.timeline-segements
+.timeline-segments
 {
     display: flex;
     flex-direction: column;
@@ -853,8 +853,8 @@ div.info-relats div.switch
     position: absolute;
     height: 3em;
     padding-inline: 0.1em;
-    left: calc(((var(--l) - var(--min)) / (var(--max) - var(--min))) * 100%);
-    right: calc(((var(--max) - var(--r)) / (var(--max) - var(--min))) * 100%);
+    left: calc(min(1, max(0, (var(--l) - var(--min)) / (var(--max) - var(--min)))) * 100%);
+    right: calc(min(1, max(0, (var(--max) - var(--r)) / (var(--max) - var(--min)))) * 100%);
     display: flex;
     flex-direction: column;
 }
@@ -888,13 +888,17 @@ div.info-relats div.switch
 .timeline-segment p.bar
 {
     flex: 1 0.5em;
-    padding-inline: 1em;
     align-content: center;
     color: var(--theme-white);
     background: var(--theme-midst);
     box-shadow: 0 0em 0.25em var(--theme-gray-75);
     border-radius: 0.5em;
     margin-block-end: 0.5em;
+}
+.timeline-segment p.bar:hover
+{
+    z-index: 7;
+    overflow: visible;
 }
 sections.timeline
 {
@@ -1022,6 +1026,7 @@ section.timeline .timeline-segments
     {
         align-content: start;
         font-size: 0.6em;
+        padding-inline: 0;
     }
     
 }
