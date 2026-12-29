@@ -895,15 +895,13 @@ div.info-relats div.switch
     border-radius: 0.5em;
     margin-block-end: 0.5em;
 }
-.timeline-segment p.bar:hover
-{
-    z-index: 7;
-    overflow: visible;
-}
 sections.timeline
 {
     position: absolute;
     inset: 1em 1em 1em 13.5em;
+    height: max-content;
+    padding-block-start: 1em;
+    padding-block-end: 4em;
 }
 section.timeline
 {

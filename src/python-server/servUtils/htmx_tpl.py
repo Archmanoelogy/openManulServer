@@ -331,9 +331,15 @@ def fmt_timeline(manuls, zoos, lang):
         """
         sections.append(section)
     htmx = f"""
-    <sections class="timeline" style="--min:{t_min};--max:{t_max};">
+    <sections class="timeline" style="--min:{t_min};--max:{t_max};--omin:{t_min};--omax:{t_max};">
     {"\n".join(sections)}
     </sections>
+    <div class="switch">
+        <a class="switch" title="Zoom out" onclick="timeline_zoom(this, 1.25)"><i class="fa fa-search-minus"></i></a>
+        <a class="switch" title="Zoom in" onclick="timeline_zoom(this, 0.8)"><i class="fa fa-search-plus"></i></a>
+        <a class="switch" title="Pan backward" onclick="timeline_pan(this, -0.5)"><i class="fa fa-arrow-left"></i></a>
+        <a class="switch" title="Pan forward" onclick="timeline_pan(this, +0.5)"><i class="fa fa-arrow-right"></i></a>
+    </div>
     """
     return(htmx)
 

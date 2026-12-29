@@ -40,6 +40,41 @@ function treeview_scrollInto(manul_id){
     tree_card?.scrollIntoView() || title?.scrollIntoView();
 }
 
+function timeline_zoom(sender, factor){
+    const timeline = sender.closest('article').querySelector('sections.timeline');
+    let min = timeline.style.getPropertyValue('--min') * 1.0;
+    let max = timeline.style.getPropertyValue('--max') * 1.0;
+    let origin_min = timeline.style.getPropertyValue('--omin');
+    let origin_max = timeline.style.getPropertyValue('--omax');
+    if (!origin_min) origin_min = min;
+    if (!origin_max) origin_max = max;
+    const midst = (max + min) / 2.0;
+    const range = (max - min) / 2.0;
+    min = midst - range*factor;
+    max = midst + range*factor;
+    timeline.style.setProperty('--min', min);
+    timeline.style.setProperty('--max', max);
+    timeline.style.setProperty('--omin', origin_min);
+    timeline.style.setProperty('--omax', origin_max);
+}
+
+function timeline_pan(sender, step){
+    const timeline = sender.closest('article').querySelector('sections.timeline');
+    let min = timeline.style.getPropertyValue('--min') * 1.0;
+    let max = timeline.style.getPropertyValue('--max') * 1.0;
+    let origin_min = timeline.style.getPropertyValue('--omin');
+    let origin_max = timeline.style.getPropertyValue('--omax');
+    if (!origin_min) origin_min = min;
+    if (!origin_max) origin_max = max;
+    const range = max - min;
+    min = min + range*step;
+    max = max + range*step;
+    timeline.style.setProperty('--min', min);
+    timeline.style.setProperty('--max', max);
+    timeline.style.setProperty('--omin', origin_min);
+    timeline.style.setProperty('--omax', origin_max);
+}
+
 function switch_lang(lang) {
     let split_path = window.location.pathname.split("/");
     split_path[1] = lang
