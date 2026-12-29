@@ -310,12 +310,15 @@ def fmt_timeline(manuls, zoos, lang):
             if t_min > t1: t_min = t1
             segment = f"""
             <div class="timeline-segment" style="--l:{t1};--r:{t2};">
+                <p></p>
                 <p class="zoo">{text_zoo}</p>
-                <p class="bar">{text_duration}</p>
+                <p class="bar"></p>
+                <p></p>
             </div>
             """
             segments.append(segment)
         url_image = __default_image(indv)
+        segments_dom = "\n".join(segments)
         section = f"""
         <section class="timeline" name="{manul_id}">
             <div class="timeline-title">
@@ -325,14 +328,15 @@ def fmt_timeline(manuls, zoos, lang):
                 </a>
             </div>
             <div class="timeline-segments">
-                {"\n".join(segments)}
+                {segments_dom}
             </div>
         </section>
         """
         sections.append(section)
+    sections_dom = "\n".join(sections)
     htmx = f"""
     <sections class="timeline" style="--min:{t_min};--max:{t_max};--omin:{t_min};--omax:{t_max};">
-    {"\n".join(sections)}
+    {sections_dom}
     </sections>
     <div class="switch">
         <a class="switch" title="Zoom out" onclick="timeline_zoom(this, 1.25)"><i class="fa fa-search-minus"></i></a>
