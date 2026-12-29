@@ -898,7 +898,7 @@ div.info-relats div.switch
 sections.timeline
 {
     position: absolute;
-    inset: 1em 1em 1em 13.5em;
+    inset: 0;
     height: max-content;
     padding-block-start: 1em;
     padding-block-end: 4em;
@@ -915,8 +915,8 @@ section.timeline:nth-child(odd)
 }
 section.timeline .timeline-title
 {
-    flex: 0 5em;
-    margin-inline-start: calc(0.5em - 13.5em);
+    flex: 0 3.5em;
+    width: 13.5em;
 }
 section.timeline .timeline-title a
 {
@@ -1012,19 +1012,17 @@ section.timeline .timeline-segments
     {
         display: none;
     }
-    sections.timeline
-    {
-        inset: 1em 1em 1em 3.5em;
-    }
     section.timeline .timeline-title
     {
-        margin-inline-start: calc(0.5em - 3.5em);
+        width: 0;
+        overflow: visible;
+        display: inline-flex;
     }
     section.timeline .timeline-title a div
     {
         align-content: start;
         font-size: 0.6em;
-        padding-inline: 0;
+        padding-inline: 0.5em;
     }
     
 }
