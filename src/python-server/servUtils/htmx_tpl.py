@@ -347,9 +347,15 @@ def fmt_timeline(manuls, zoos, lang):
     """
     return(htmx)
 
+def __sorter_zoo(zoo):
+    if zoo.get("lat"):
+        return(zoo.get("ID",""))
+    else:
+        return("\x00")
+
 def fmt_zoo_filter(zoos, lang):
     li_list = []
-    for zoo in zoos:
+    for zoo in sorted(zoos, key=__sorter_zoo):
         li_list.append(f"""
                     <li><a href="javascript:void(0)" name="{zoo["ID"]}" onclick="nav_toggle(this)">{__auto_lang(zoo["name"], lang)}</a></li>
         """)
