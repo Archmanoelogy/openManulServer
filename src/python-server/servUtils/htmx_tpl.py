@@ -289,10 +289,12 @@ def fmt_timeline(manuls, zoos, lang):
         indv = manuls[manul_id]
         text_name = __auto_lang(indv["name"], lang)
         segments = []
+        zoo_ids = []
         for res_info in indv.get("residents", []):
             text_duration = __lifetime(indv, lang)
             if "nature" in res_info:
                 text_zoo = __auto_lang(res_info["nature"], lang)
+                zoo_id = "The-Wild"
             else:
                 zoo_id = res_info["zoo"]
                 zoo = zoos[zoo_id]["name"]
@@ -317,10 +319,12 @@ def fmt_timeline(manuls, zoos, lang):
             </div>
             """
             segments.append(segment)
+            zoo_ids.append(" "+zoo_id)
         url_image = __default_image(indv)
         segments_dom = "\n".join(segments)
+        class_list = "".join(zoo_ids)
         section = f"""
-        <section class="timeline" name="{manul_id}">
+        <section class="timeline{class_list}" name="{manul_id}">
             <div class="timeline-title">
                 <a class="bm" name="{manul_id}" href="/{lang}/timeline/{manul_id}">
                 <img src="{url_image}" alt="">
@@ -357,7 +361,7 @@ def fmt_zoo_filter(zoos, lang):
     li_list = []
     for zoo in sorted(zoos, key=__sorter_zoo):
         li_list.append(f"""
-                    <li><a href="javascript:void(0)" name="{zoo["ID"]}" onclick="nav_toggle(this)">{__auto_lang(zoo["name"], lang)}</a></li>
+                    <li><a name="{zoo["ID"]}" onclick="nav_zoo_toggled(this);">{__auto_lang(zoo["name"], lang)}</a></li>
         """)
     li_list_dom = "".join(li_list)
     title = u"动物园列表"

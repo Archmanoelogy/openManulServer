@@ -20,6 +20,38 @@ function nav_deselectAll(sender, event){
     }
 }
 
+function nav_zoo_toggled(sender){
+    nav_toggle(sender);
+    const details = sender.closest('ul.zoo-filter');
+    const items = details.querySelectorAll('li a');
+    selected_zoos = [];
+    for(const a of items){
+        if(a.classList.contains('active')){
+            selected_zoos.push(a.name);
+        }
+    }
+    let sections_dom = document.querySelector('sections');
+    let sections = document.querySelectorAll('section');
+    let segments = [];
+    for(let section of sections){
+        let intersection = [...section.classList].filter(x=>[...selected_zoos].includes(x));
+        if(intersection.length>0 || selected_zoos.length==0){
+            section.style.display = "";
+            segments = segments.concat([...section.querySelectorAll('div.timeline-segment')]);
+        }else{
+            section.style.display = "none";
+            sections_dom.appendChild(section);
+            // Note: If the given child is a reference to an existing node in the document, appendChild() moves it from its current position to the new position.
+        }
+    }
+    if(segments.length>0){
+        const left = Math.min(...segments.flatMap(x=>x.style.getPropertyValue('--l')));
+        const right = Math.max(...segments.flatMap(x=>x.style.getPropertyValue('--r')));
+        sections_dom.style.setProperty('--min', left/1.0);
+        sections_dom.style.setProperty('--max', right/1.0);
+    }
+}
+
 function treeview_zoom(sender, factor){
     const treeview = sender.closest('article').querySelector('.treeview');
     let scale = treeview.style.getPropertyValue('--scale');
