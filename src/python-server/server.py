@@ -54,7 +54,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 # _split_path[1] == "manul"
                 manul_id   = _split_path[2]
                 ref_id_str = _split_path[3]
-                indv = om_database.getIndividualByID(manul_id)
+                indv, _ = om_database.getIndividualByID(manul_id)
                 ref_idx = int(ref_id_str) - 1
                 redirection_url = indv["links"][ref_idx]["href"]
                 print("reference", redirection_url)
@@ -175,20 +175,16 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                     else:
                         html_snippet = "<p>please select an individual.</p>"
                 elif tab == "view":
-                    manul = om_database.getIndividualByID(param)
+                    manul, is_former_id = om_database.getIndividualByID(param)
                     if manul:
+                        if is_former_id:
+                            print("view", param)
                         print("view", manul["ID"])
                         zoos = om_database.getZoos()
                         html_snippet = hx.fmt_info(manul, zoos, _lang)
                     else:
                         print("view", "ID not found")
-                        real_id = om_database.former_ids.get(param)
-                        if real_id:
-                            manul = om_database.getIndividualByID(real_id)
-                            zoos = om_database.getZoos()
-                            html_snippet = hx.fmt_info(manul, zoos, _lang)
-                        else:    
-                            html_snippet = f"<p>ID {param} not found.</p>"
+                        html_snippet = f"<p>ID {param} not found.</p>"
                 elif tab == "list":
                     related_to = _querys.get("related_to", [None])[0]
                     if related_to:
@@ -205,7 +201,7 @@ class OpenManulHTTPRequestHandler(SimpleHTTPRequestHandler):
                 elif tab == "map":
                     html_snippet = hx.fmt_map(_lang)
                 elif tab == "zoo":
-                    zoo = om_database.getZooByID(param)
+                    zoo, _ = om_database.getZooByID(param)
                     if zoo:
                         print("zoo", zoo["ID"])
                         zoos = om_database.getZoos()

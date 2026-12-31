@@ -126,6 +126,22 @@ class OpenManulDataService:
                 self.former_ids[former_id] = manul_id
                 self.former_ids_reversed[manul_id] = self.former_ids_reversed.get(manul_id, []) + [former_id]
 
+        self.former_zoo_ids = {}
+        self.former_zoo_ids_reversed = {}
+        
+        filename = "/".join([path, "data", "zoo", "former_id.yaml"])
+        schema_f = "/".join([path, "schema", "zoo", "former_id.schema.yaml"])
+        with open(filename, encoding="utf8") as f:
+            aliases = yaml.safe_load(f)
+            with open(schema_f, encoding="utf8") as sf:
+                schema = yaml.safe_load(sf)
+                validate(instance=aliases, schema=schema)
+            for alias in aliases:
+                former_id = alias["alias"]
+                manul_id = alias["ID"]
+                self.former_zoo_ids[former_id] = manul_id
+                self.former_zoo_ids_reversed[manul_id] = self.former_zoo_ids_reversed.get(manul_id, []) + [former_id]
+
     def __del__(self):
         pass
 
@@ -133,7 +149,14 @@ class OpenManulDataService:
         return self.manuls
 
     def getIndividualByID(self, id):
-        return self.manuls.get(id, None)
+        result = self.manuls.get(id, None)
+        is_redirect = False
+        if not result:
+            new_id = self.former_ids.get(id)
+            result = self.manuls.get(new_id, None)
+            if result:
+                is_redirect = True
+        return(result, is_redirect)
 
     def getIndividualsRelatedTo(self, core_id):
         parents = []
@@ -171,4 +194,11 @@ class OpenManulDataService:
         return self.zoos
         
     def getZooByID(self, id):
-        return self.zoos.get(id, None)
+        result = self.zoos.get(id, None)
+        is_redirect = False
+        if not result:
+            new_id = self.former_zoo_ids.get(id)
+            result = self.zoos.get(new_id, None)
+            if result:
+                is_redirect = True
+        return(result, is_redirect)
