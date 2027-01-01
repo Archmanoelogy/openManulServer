@@ -30,7 +30,7 @@ function nav_zoo_toggled(sender){
             selected_zoos.push(a.name);
         }
     }
-    let sections_dom = document.querySelector('sections');
+    let sections_dom = document.querySelector('sections.timeline');
     let sections = document.querySelectorAll('section');
     let segments = [];
     for(let section of sections){
@@ -50,6 +50,7 @@ function nav_zoo_toggled(sender){
         sections_dom.style.setProperty('--min', left/1.0);
         sections_dom.style.setProperty('--max', right/1.0);
     }
+    timeline_scale_update(sections_dom);
 }
 
 function treeview_zoom(sender, factor){
@@ -88,6 +89,7 @@ function timeline_zoom(sender, factor){
     timeline.style.setProperty('--max', max);
     timeline.style.setProperty('--omin', origin_min);
     timeline.style.setProperty('--omax', origin_max);
+    timeline_scale_update(timeline);
 }
 
 function timeline_pan(sender, step){
@@ -105,6 +107,42 @@ function timeline_pan(sender, step){
     timeline.style.setProperty('--max', max);
     timeline.style.setProperty('--omin', origin_min);
     timeline.style.setProperty('--omax', origin_max);
+    timeline_scale_update(timeline);
+}
+
+function timeline_scale_update(sender) {
+    let min = sender.style.getPropertyValue('--min') / 1.0;
+    let max = sender.style.getPropertyValue('--max') / 1.0;
+    let svg = sender.querySelector('svg');
+    svg.innerHTML = "";
+    
+    const NS = 'http://www.w3.org/2000/svg';
+    const width = svg.clientWidth;
+    const height = svg.clientHeight + 1000;
+    
+    const xOf = t => ((t - min) / (max - min)) * width;
+    
+    year_range = max - min;
+    pt_per_year = width / year_range;
+    for (let year = Math.ceil(min); year <= Math.floor(max); year++) {
+        
+        if (pt_per_year<9 && year % 10 != 0) continue;
+        if (pt_per_year<18 && year % 5 != 0) continue;
+        if (pt_per_year<42 && year % 2 != 0) continue;
+        
+        const x = xOf(year);
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('x1', x);
+        line.setAttribute('y1', 0);
+        line.setAttribute('x2', x);
+        line.setAttribute('y2', height);
+        svg.appendChild(line);
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('x', x + 2);
+        text.setAttribute('y', 12);
+        text.textContent = year;
+        svg.appendChild(text);
+    }
 }
 
 function switch_lang(lang) {

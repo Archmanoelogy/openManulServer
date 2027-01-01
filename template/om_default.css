@@ -895,7 +895,7 @@ sections.timeline
     position: absolute;
     inset: 0;
     height: max-content;
-    padding-block-start: 3em;
+    padding-block-start: 1em;
     padding-block-end: 5em;
 }
 section.timeline
@@ -943,9 +943,31 @@ section.timeline .timeline-segments .timeline-segment:nth-child(odd)
 {
     flex-direction: column-reverse;
 }
+sections.timeline svg
+{
+    position: absolute;
+    inset: 0em 0em 0em 18em;
+    width: calc(100% - 18em);
+    height: 100%;
+}
+sections.timeline svg line
+{
+    stroke: var(--theme-black);
+    stroke-width: 1;
+    opacity: 0.4;
+}
+sections.timeline svg text
+{
+    font-size: 10;
+    fill: var(--theme-black);
+}
 
 @media (max-width: 45em)
 {
+    article:has(>section.card)
+    {
+        font-size: 0.5em;
+    }
     section.info
     {
         max-width: unset;
@@ -1022,6 +1044,11 @@ section.timeline .timeline-segments .timeline-segment:nth-child(odd)
         align-content: start;
         font-size: 0.6em;
         padding-inline: 0.5em;
+    }
+    sections.timeline svg
+    {
+        inset: 0em 0em 0em 5em;
+        width: calc(100% - 5em);
     }
     
 }
