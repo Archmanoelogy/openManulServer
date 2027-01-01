@@ -948,7 +948,7 @@ sections.timeline svg
     position: absolute;
     inset: 0em 0em 0em 18em;
     width: calc(100% - 18em);
-    height: 100%;
+    height: calc(100% - 5em);
 }
 sections.timeline svg line
 {
